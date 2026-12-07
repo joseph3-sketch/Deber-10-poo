@@ -1,7 +1,5 @@
 package Modelo;
 
-import javax.swing.*;
-
 public abstract class Animal {
     private String nombre;
     private int id;
@@ -130,3 +128,4 @@ public abstract class Animal {
     }
 
 }
+
