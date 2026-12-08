@@ -108,33 +108,13 @@ public class ParqueFauna {
         return encontrados;
     }
 
-    public List<Animal> getAnimales() {
-        return animales;
-    }
-
-    public List<Volador> getVoladores() {
-        return voladores;
-    }
-
-    public List<Nadador> getNadadores() {
-        return nadadores;
-    }
-
-    public List<Caminante> getCaminantes() {
-        return caminantes;
-    }
-
-    public List<Trepador> getTrepadores() {
-        return trepadores;
-    }
-
-    public List<Corredor> getCorredores() {
-        return corredores;
-    }
-
-    public List<Buceador> getBuceadores() {
-        return buceadores;
-    }
+    public List<Animal> getAnimales() { return animales; }
+    public List<Volador> getVoladores() { return voladores; }
+    public List<Nadador> getNadadores() { return nadadores; }
+    public List<Caminante> getCaminantes() { return caminantes; }
+    public List<Trepador> getTrepadores() { return trepadores; }
+    public List<Corredor> getCorredores() { return corredores; }
+    public List<Buceador> getBuceadores() { return buceadores; }
 
     public int contarCapacidades(Animal a) {
         int contador = 0;

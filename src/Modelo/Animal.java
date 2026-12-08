@@ -68,7 +68,7 @@ public abstract class Animal {
     }
 
     public void setCantidadAlimento(int cantidadAlimento) {
-        if(cantidadAlimento <=0) throw new IllegalArgumentException("no puede ser negativo");
+        if(cantidadAlimento <0) throw new IllegalArgumentException("no puede ser negativo");
     }
 
     public Animal(int id, String nombre, int edad, double peso, int energia, String habitat) {

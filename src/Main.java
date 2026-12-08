@@ -11,9 +11,11 @@ public class Main {
 
     public static void main(String[] args) {
         int opcion = -1;
-        do {
+
+        while (opcion != 0) {
             mostrarMenuPrincipal();
             opcion = leerEntero("Seleccione una opción: ");
+
             switch (opcion) {
                 case 1:
                     registrarNuevoAnimal();
@@ -67,7 +69,7 @@ public class Main {
                     System.out.println("Opción inválida. Intente nuevamente.");
                     break;
             }
-        } while (opcion != 0);
+        }
     }
 
     private static void mostrarMenuPrincipal() {
@@ -121,7 +123,7 @@ public class Main {
         try {
             Animal nuevo = null;
 
-            if (tipo >= 1 && tipo <= 7) {
+            if (tipo >= 1 && tipo <= 13) {
                 System.out.print("Tipo de pelaje: ");
                 String pelaje = sc.nextLine();
 
@@ -130,13 +132,13 @@ public class Main {
                         nuevo = new Delfin(id, nombre, edad, peso, energia, habitat,  pelaje);
                         break;
                     case 2:
-                        nuevo = new Foca(id, nombre, edad, peso, energia, habitat,  pelaje);
+                        nuevo = new Foca(id, nombre, edad, peso, energia, habitat, pelaje);
                         break;
                     case 3:
                         nuevo = new Elefante(id, nombre, edad, peso, energia, habitat,  pelaje);
                         break;
                     case 4:
-                        nuevo = new Murcielago(id, nombre, edad, peso, energia, habitat, pelaje);
+                        nuevo = new Murcielago(id, nombre, edad, peso, energia, habitat,  pelaje);
                         break;
                     case 5:
                         nuevo = new Hipopotamo(id, nombre, edad, peso, energia, habitat,  pelaje);
@@ -147,69 +149,88 @@ public class Main {
                     case 7:
                         nuevo = new Orca(id, nombre, edad, peso, energia, habitat,  pelaje);
                         break;
-
+                    case 8:
+                        nuevo = new Leon(id, nombre, edad, peso, energia, habitat,  pelaje);
+                        break;
+                    case 9:
+                        nuevo = new Mono(id, nombre, edad, peso, energia, habitat, pelaje);
+                        break;
+                    case 10:
+                        nuevo = new Jaguar(id, nombre, edad, peso, energia, habitat,  pelaje);
+                        break;
+                    case 11:
+                        nuevo = new Guepardo(id, nombre, edad, peso, energia, habitat, pelaje);
+                        break;
+                    case 12:
+                        nuevo = new Koala(id, nombre, edad, peso, energia, habitat,  pelaje);
+                        break;
+                    case 13:
+                        nuevo = new Nutria(id, nombre, edad, peso, energia, habitat,  pelaje);
+                        break;
                     default:
                         nuevo = null;
                         break;
                 }
-            } else if (tipo >= 8 && tipo <= 16) {
-                System.out.print("Envergadura de alas: ");
-                double env = leerDouble("Seleccione una opción: ");
-
+            } else if (tipo >= 14 && tipo <= 22) {
+                double env = leerDouble("Envergadura de alas:");
                 switch (tipo) {
-                    case 8:
+                    case 14:
                         nuevo = new Pato(id, nombre, edad, peso, energia, habitat,  env);
                         break;
-                    case 9:
+                    case 15:
                         nuevo = new Aguila(id, nombre, edad, peso, energia, habitat,  env);
                         break;
-                    case 10:
+                    case 16:
                         nuevo = new Pinguino(id, nombre, edad, peso, energia, habitat,  env);
                         break;
-                    case 11:
+                    case 17:
                         nuevo = new Ganso(id, nombre, edad, peso, energia, habitat, env);
                         break;
-                    case 12:
-                        nuevo = new Cisne(id, nombre, edad, peso, energia, habitat, env);
+                    case 18:
+                        nuevo = new Cisne(id, nombre, edad, peso, energia, habitat,  env);
                         break;
-                    case 13:
-                        nuevo = new Avestruz(id, nombre, edad, peso, energia, habitat, env);
+                    case 19:
+                        nuevo = new Avestruz(id, nombre, edad, peso, energia, habitat,  env);
                         break;
-                    case 14:
-                        nuevo = new Flamenco(id, nombre, edad, peso, energia, habitat, env);
+                    case 20:
+                        nuevo = new Flamenco(id, nombre, edad, peso, energia, habitat,  env);
                         break;
-                    case 15:
-                        nuevo = new Pelicano(id, nombre, edad, peso, energia, habitat, env);
+                    case 21:
+                        nuevo = new Pelicano(id, nombre, edad, peso, energia, habitat,  env);
                         break;
-                    case 16:
+                    case 22:
                         nuevo = new Tucan(id, nombre, edad, peso, energia, habitat,  env);
                         break;
                     default:
                         nuevo = null;
                         break;
                 }
-            } else if (tipo >= 17 && tipo <= 19) {
+            } else if (tipo >= 23 && tipo <= 25) {
                 int temp = leerEntero("Temperatura corporal (°C): ");
 
                 switch (tipo) {
-                    case 17:
+                    case 23:
                         nuevo = new TortugaTerrestre(id, nombre, edad, peso, energia, habitat,  temp);
                         break;
-                    case 18:
+                    case 24:
                         nuevo = new Cocodrilo(id, nombre, edad, peso, energia, habitat,  temp);
                         break;
-                    case 19:
+                    case 25:
                         nuevo = new Iguana(id, nombre, edad, peso, energia, habitat,  temp);
                         break;
                     default:
                         nuevo = null;
                         break;
                 }
-            } else if (tipo == 20) {
+            } else if (tipo == 26) {
                 System.out.print("Tipo de agua (Salada/Dulce): ");
                 String agua = sc.nextLine();
                 nuevo = new Tiburon(id, nombre, edad, peso, energia, habitat,  agua);
+            } else if (tipo == 27) {
+                int tentaculos = leerEntero("Número de tentáculos: ");
+                nuevo = new Pulpo(id, nombre, edad, peso, energia, habitat,  tentaculos);
             }
+
             if (nuevo != null && parque.registrarAnimal(nuevo)) {
                 System.out.println("¡Registro exitoso!");
             } else {
@@ -327,8 +348,8 @@ public class Main {
     }
 
     private static void submenuCapacidades() {
-        int op;
-        do {
+        int op = -1;
+        while (op != 0) {
             System.out.println("\n--- SUBMENÚ CAPACIDADES ---");
             System.out.println("1. Voladores | 2. Nadadores | 3. Caminantes | 4. Trepadores | 5. Corredores | 6. Buceadores | 0. Regresar");
             op = leerEntero("Opción: ");
@@ -375,12 +396,12 @@ public class Main {
                     System.out.println("Opción inválida.");
                     break;
             }
-        } while (op != 0);
+        }
     }
 
     private static void submenuActividades() {
-        int op;
-        do {
+        int op = -1;
+        while (op != 0) {
             System.out.println("\n--- SUBMENÚ ACTIVIDADES ---");
             System.out.println("1. Volar (-15) | 2. Nadar (-10) | 3. Caminar (-5) | 4. Trepar (-12) | 5. Correr (-20) | 6. Bucear (-18) | 0. Regresar");
             op = leerEntero("Seleccione actividad: ");
@@ -390,7 +411,7 @@ public class Main {
             } else if (op != 0) {
                 System.out.println("Opción inválida.");
             }
-        } while (op != 0);
+        }
     }
 
     private static void alimentarAnimal() {
